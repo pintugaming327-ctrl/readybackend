@@ -1,0 +1,462 @@
+    var currentYear;
+    var currentMonth;
+      
+	// function generateCalendar code start
+		function generateCalendar(eventArray) {
+			// Get selected year and month from dropdowns
+			var year = document.getElementById("year").value;
+			var month = document.getElementById("month").value;
+			currentMonth = parseInt(month);
+			
+			if (currentMonth < 3) {
+				year = year.split("-")[1];
+			} else {
+				year = year.split("-")[0];
+			}
+
+			
+			
+			currentYear = parseInt(year);
+
+			var daysInMonth = new Date(year, currentMonth + 1, 0).getDate();
+		
+			var calendar = document.getElementById("calendar");
+
+			calendar.innerHTML = "";
+		
+			var headerRow = calendar.insertRow();
+
+			var daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+			for (var i = 0; i < 7; i++) {
+				var th = document.createElement('th');
+				th.textContent = daysOfWeek[i];
+				headerRow.appendChild(th);
+			}
+			
+			var firstDay = new Date(year, currentMonth, 1).getDay();
+			
+			var row = calendar.insertRow();
+
+			var cellIndex = 0;
+
+			for (var i = 0; i < firstDay; i++) {
+				row.insertCell();
+				cellIndex++;
+			}
+			
+			for (var i = 1; i <= daysInMonth; i++) {
+
+				var cell = row.insertCell();
+
+				cell.textContent = i;
+
+				cell.dataset.date = year + '-' + ('0' + (currentMonth + 1)).slice(-2) + '-' + ('0' + i).slice(-2);
+			
+				var currentDate = new Date();
+
+				if (currentDate.getFullYear() === currentYear && currentDate.getMonth() === currentMonth && currentDate.getDate() === i) {
+					cell.classList.add('current-date');
+				}
+			
+				var event = eventArray.find(event => event.currntdate === cell.dataset.date);
+
+				if (event) {
+					var title = document.createElement('div');
+					title.classList.add('event-title');
+					title.textContent = event.trainingCount;
+					cell.appendChild(title);
+				}
+
+				/* ################### ---------- Date wise data API integration ----------------################### */
+				cell.addEventListener('click', function () {  
+
+					document.querySelectorAll('td.active-date').forEach(function(td) {
+
+						td.classList.remove('active-date');
+
+					});
+
+
+					this.classList.add('active-date');
+						
+					var event = eventArray.find(event => event.currntdate === this.dataset.date);
+
+					if (event) {
+
+						let year = $("#year").val();
+						let month = parseInt($("#month").val());
+						let stateCodeId  =  document.getElementById("state").value;
+						let stateId = document.getElementById("stateId").value.trim(); // Get stateCode value
+						let orgCode = document.getElementById("orgCode").value.trim(); // Get orgCode value
+						month = month + 1;
+
+						let apiUrl2 ='https://trainingonline.gov.in/count/tmpws/getMonthTrainingData/year='+year+'&month='+month+'&date='+event.currntdate;
+
+						// Make a GET request
+						if(stateCodeId){
+							apiUrl2 += `&stateCodeId=${stateCodeId}`;
+						}else {
+							apiUrl2 += `&stateCodeId=null`;
+						}
+
+
+						if (stateId) {
+							apiUrl2 += `&stateId=${stateId}`;
+						}else {
+							apiUrl2 += `&stateId=null`;
+						}
+
+						if (orgCode) {
+							apiUrl2 += `&orgCode=${orgCode}`;
+						}else {
+							apiUrl2 += `&orgCode=null`;
+						}
+							
+						fetch(apiUrl2).then(response => {
+
+							if (!response.ok) {
+								throw new Error('Network response was not ok');
+							}
+
+							return response.json();
+
+						}).then(data => {
+
+							addDataIntoTable(data);
+
+						}).catch(error => {
+
+							console.error('There was a problem with the fetch operation:', error);
+							alert('Something Went Wrong !!')
+
+						});
+
+					}else{
+						addDataIntoTable([]);
+					}
+				});
+				
+				cellIndex++;
+
+				if (cellIndex % 7 === 0 && i !== daysInMonth) {
+					row = calendar.insertRow();
+				}
+			}
+		}
+		   
+	// function generateCalendar code end	   
+		   
+		   
+		   
+		 
+		var currentDate = new Date();
+		var currentYear = currentDate.getFullYear();
+		var currentMonth = currentDate.getMonth() ;
+
+		document.getElementById("year").value = getFinancialYear(currentYear, currentMonth);
+
+
+	//function getFinancialYear code start
+
+		function getFinancialYear(year, month) {
+				
+			$("#month").val(month )
+
+			// Financial years typically start from April
+			if (month < 3) {
+				// If the current month is January, February, or March, use the previous year
+				return (year - 1) + '-' + year;
+			} else {
+				// For other months (April to December), use the current year
+				return year + '-' + (year + 1);
+			}
+		}
+
+	//function getFinancialYear code end
+
+
+		   
+		// $(document).ready(function() {
+
+		// 	$('#trainingCalendarTable').DataTable({
+		// 		dom: 'Bfrtip',
+		// 		buttons: [
+		// 			{
+		// 				extend: 'excel',
+		// 				text: 'Excel',
+		// 				exportOptions: {
+		// 					columns: ':visible:not(:last-child)' // Exclude the last column from export
+		// 				}
+		// 			},
+		// 			{
+		// 				extend: 'print',
+		// 				text: 'Print',
+		// 				exportOptions: {
+		// 					columns: ':visible:not(:last-child)' // Exclude the last column from print
+		// 				}
+		// 			}
+		// 		],
+		// 		paging: true,
+		// 		pageLength: 10,
+		// 		footerCallback: function(row, data, start, end, display) {
+		// 			var api = this.api();
+		// 			var totalParticipants = api.column(10, { page: 'current' }).data().reduce(function(acc, val) {
+		// 				return acc + parseInt(val);
+		// 			}, 0);
+		// 		}
+		// 	});
+		// });
+
+
+
+	/////////////////////////////////////////////////////////////////////////////////////////////////////
+
+		//     window.addEventListener("load", (event) => {    	
+		//     	//getState();
+		//     	fetchTrainingCalendarData();    
+		//     	var loader = document.getElementById("loader");
+
+		// 		setTimeout(function() {
+		// 		    loader.style.display = "none";
+		// 		}, 1000);
+				
+		//    });
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+	    fetchTrainingCalendarData();
+
+
+	//  function fetchTrainingCalendarData code start
+		function fetchTrainingCalendarData() {
+
+			/* populate current month data on change  */
+			let stateCodeId = "";
+
+			const urlParams = new URLSearchParams(window.location.search);
+
+			const StateCodeParam = urlParams.get('stateCode')
+			
+			if(StateCodeParam !== null){
+
+				stateCodeId = StateCodeParam
+				document.getElementById("state").value = StateCodeParam;
+				document.getElementById("state");
+				document.getElementById("state").disabled = true;
+				$("#backButtonContainer").show();
+
+			}else{
+
+				stateCodeId  =  document.getElementById("state").value;
+			    $("#backButtonContainer").hide();
+
+			}
+
+			populateIntialData();
+
+			let year = document.getElementById("year").value;
+			let month = document.getElementById("month").value;
+
+			stateId = document.getElementById("stateId").value.trim(); 
+
+			let orgCode = document.getElementById("orgCode").value.trim(); // Get orgCode value
+
+			if (year && month) {
+
+				month = parseInt(month) + 1;
+				let apiUrl = "https://trainingonline.gov.in/count/tmpws/getMonthData/year="+year+"&month="+month;
+				
+				// Append stateCode and orgCode if they exist
+				if(stateCodeId){
+					apiUrl += `&stateCodeId=${stateCodeId}`;
+				}else {
+					apiUrl += `&stateCodeId=null`;
+				}
+
+				if (stateId) {
+					apiUrl += `&stateId=${stateId}`;
+				}else {
+					apiUrl += `&stateId=null`;
+				}
+
+				if (orgCode) {
+					apiUrl += `&orgCode=${orgCode}`;
+				}else {
+					apiUrl += `&orgCode=null`;
+				}
+				
+				if(orgCode && stateId){
+					$("#stateContainer").hide()
+				}
+				
+				// Make a GET request to the API
+				fetch(apiUrl).then(response => {  
+
+					if (!response.ok) {
+						throw new Error('Network response was not ok');
+					}
+
+					return response.json();
+
+				}).then(data => {
+
+					const newArray = data.map(obj => {
+
+						const date = new Date(obj.currntdate);
+						const year = date.getFullYear();
+						const month = (date.getMonth() + 1).toString().padStart(2, '0'); // Months are zero-based
+						const day = date.getDate().toString().padStart(2, '0');
+						obj.currntdate = year+"-"+month+"-"+day;
+						return obj;
+
+					});
+						
+					generateCalendar(newArray);
+					totalTrainingCount=0
+					calcualteTotalTrainingCount(newArray);
+				}).catch(error => {
+
+						console.error('There was a problem with the fetch operation:', error);
+						alert("Something wemt wrong")
+				
+				});
+			}
+		}
+
+	// function fetchTrainingCalendarData code end
+
+
+
+	//function calcualteTotalTrainingCount code start
+	
+		totalTrainingCount = 0;
+
+		function calcualteTotalTrainingCount(arr){
+
+			for(let i =0; i<arr.length; i++){
+				totalTrainingCount += arr[i].trainingCount; 
+			}
+
+			$("#totalTrainingCount").text(totalTrainingCount);
+
+		}
+
+	// function calcualteTotalTrainingCount code end
+   
+  
+
+
+
+
+    //////////////////////////////////////////////////////////////////////////////////
+		/* Redirect to Apply online form  */
+	
+		/*  $('.onlineForm').on('click',function(){
+				var ctxPath=ctxPath="${pageContext.request.contextPath}";		
+				var anchorURL=$(this).attr('data-attr');
+				var dataAttr = $(this).attr('data-attr1');
+				var prgName = $(this).closest('tr').find('td:nth-child(2)').text();
+				var completeURL=ctxPath+"/"+anchorURL+"&prgName="+prgName;
+				
+				window.location.href=completeURL;
+			}); */
+
+    /////////////////////////////////////////////////////////////////////////////////////		
+  
+  
+  
+    //function checkBatchdetails code start
+
+		// var checkbatchdetails;
+
+		// function checkBatchdetails(batchId){
+		
+		// 	/* 	var batchId = $('#batchId').val(); */
+		// 	agendaService.checkAttendence( parseInt(batchId), {
+					
+		// 		callback : function(result) {
+		// 			checkbatchdetails = result;
+							
+		// 		},
+
+		// 		async: false 
+
+		// 	});
+			
+		// }
+
+	//function checkBatchdetails code end
+
+  
+
+
+
+	//function populateIntialData code start
+
+		/* Populate inital data for current month */
+		function populateIntialData(){
+
+			// var table = $('#trainingCalendarTable').DataTable(); 
+			var tbody = $('#trainingCalendarTable tbody');
+			tbody.html('<tr class="text-center"><td colspan="12">Loading...</td></tr>'); // Add loader
+		
+			let year = $("#year").val();
+			let month = parseInt($("#month").val());
+			let stateCodeId  =  document.getElementById("state").value;
+			let stateId = document.getElementById("stateId").value.trim(); // Get stateCode value
+			let orgCode = document.getElementById("orgCode").value.trim(); // Get orgCode value
+
+			month = month + 1;
+		
+			// Make a GET request
+			let apiUrl1='https://trainingonline.gov.in/count/tmpws/getMonthDatadetails/year='+year+'&month='+month;
+
+			// Append stateCode and orgCode if they exist
+			if(stateCodeId){
+				apiUrl1 += `&stateCodeId=${stateCodeId}`;
+			}else {
+			apiUrl1 += `&stateCodeId=null`;
+			}
+
+			if (stateId) {
+			apiUrl1 += `&stateId=${stateId}`;
+			}else {
+			apiUrl1 += `&stateId=null`;
+			}
+
+			if (orgCode) {
+				apiUrl1 += `&orgCode=${orgCode}`;
+			}else {
+			apiUrl1 += `&orgCode=null`;
+			}
+		
+			fetch(apiUrl1).then(response => {
+
+				if (!response.ok) {
+					throw new Error('Network response was not ok');
+				}
+
+				return response.json();
+
+			}).then(data => {
+
+				// addDataIntoTable(data);
+			}).catch(error => {
+
+				console.error('There was a problem with the fetch operation:', error);
+				alert('Something Went Wrong !!')
+
+			});
+		}
+
+	//function populateIntialData code end
+
+
+	//function go code start
+		// function go(url) {
+		// 	window.location.href = url; // Redirects to the specified URL
+		// }
+	//function go code end
+  

@@ -1,0 +1,1 @@
+<p style="text-align: center;color: #606879;margin-top: 0; font-size: 14px;padding: 0 25px;"><?php echo $content; ?></p>

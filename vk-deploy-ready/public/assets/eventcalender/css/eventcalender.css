@@ -1,0 +1,299 @@
+  span.select2.select2-container.select2-container--default {
+    width: 368px !important;
+  }
+
+  .fc-row.fc-widget-header{
+  margin-bottom: -40px;
+  }
+  .fc-scroller.fc-day-grid-container{
+  overflow:unset !important;
+  height: 5% !important;
+  }
+  .fc-time{
+  display: none;
+  }
+  h2, .h2 {
+    font-size: 1.5rem;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.2;
+    color: inherit;
+    margin-left: -70% !important;
+  }
+
+  .fc-row.fc-week.fc-widget-content{
+    /* background: #f2f5f7; */
+    color: #362b36;
+  }
+
+  td.fc-head-container.fc-widget-header {
+    border: 1px solid #aed0ea;
+    background: #deedf7;
+    color: #222222;
+    font-weight: bold;
+  }
+
+  span.fc-title{
+  font-size: .85em;
+    font-weight: 400;
+  }
+  .modal-header.mod2 {
+  background-image: none;
+  padding: 0;
+  position: relative;
+  padding-left: 15px !important;
+  }
+  .modal-dialog.mod2.modal-xl {
+  max-width: 80%;
+  }
+
+
+  .fc-bg-deep1{ 
+    background: RGBA(255, 109, 66, 0.2) !important;
+  }
+  .fc-bg-deep2{
+    background: RGBA(145, 58, 167, 0.2) !important;
+  }
+  .fc-bg-deep3{ 
+    background: RGBA(110, 127, 41, 0.2) !important;
+  }
+  .fc-bg-deep4{ 
+    background: RGBA(187, 0, 0, 0.2) !important;
+  }
+  .fc-bg-deep5{ 
+    background: RGBA(0, 170, 187, 0.2) !important;
+  }
+  .fc-bg-deep6{ 
+    background: RGBA(215, 190, 13, 0.2) !important;
+  }
+
+  .fc-bg-deep8{ 
+    background: RGBA(167, 17, 17, 0.2) !important;
+  }
+  .fc-bg-deep9{
+    background: RGBA(246, 121, 68, 0.2) !important; 
+  }
+  .fc-bg-deep10{
+    background: RGBA(135, 1, 169, 0.2) !important;
+  }
+  .fc-bg-deep11{
+    background: RGBA(161, 68, 246, 0.2) !important;
+  }
+
+  .fc-bg-deep12{
+    background: RGBA(55, 187, 228, 0.2) !important;
+  }
+  .fc-bg-deep13{
+    background: RGBA(202, 71, 71, 0.2) !important; 
+
+  }
+
+  .fc-bg-deep15{
+    background: RGBA(231, 179, 0, 0.2) !important; 
+  }
+  .fc-bg-deep16{
+    background: RGBA(102, 153, 0, 0.2) !important; 
+  }
+  .fc-bg-deep17{
+    background: RGBA(102, 153, 255, 0.2) !important; 
+  }
+  .fc-bg-deep18{
+    background: RGBA(86, 202, 112, 0.2) !important; 
+  }
+  .fc-bg-deep19{
+    background: RGBA(204, 102, 153, 0.2) !important; 
+  }
+  .fc-bg-deep20{
+    background: RGBA(66, 165, 245, 0.2) !important; 
+  }
+
+  .fc-bg-deep22{
+    background: RGBA(207, 192, 20, 0.2) !important; 
+  }
+  .fc-bg-deep23{
+    background: RGBA(34, 140, 115, 0.2) !important; 
+  }
+  .fc-bg-deep24{
+    background: RGBA(153, 255, 51, 0.2) !important; 
+  }
+  .fc-bg-deep25{
+    background: RGBA(123, 222, 131, 0.2) !important; 
+  }
+  .fc-bg-deep26{
+    background: RGBA(255, 0, 102, 0.2) !important; 
+  }
+
+  .fc-title{
+  color: #000000 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  padding-left: 5px !important;
+  }
+
+  .fc-today > span.fc-day-number{
+  background: #007aff;
+  border-color: #007aff;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 11px 2px 11px !important;
+  }
+
+  /* .fc-event{
+  border-radius: 10px !important;
+  } */
+
+  .fc-popover.fc-more-popover{
+  width: 50% !important;
+  }
+
+  .fc-center > h2{
+  font-size: 34px !important;
+  font-weight: 800 !important;
+  /* color: #1b27bd; */
+  }
+
+  a.fc-day-grid-event.fc-h-event.fc-event{
+  margin-bottom: 5px !important;
+  }
+
+  .fc .fc-row .fc-content-skeleton table, .fc .fc-row .fc-content-skeleton td, .fc .fc-row .fc-helper-skeleton td {
+    background: white;
+    border-color: antiquewhite;
+  }
+
+  /* Modal CSS */
+  .modal {
+    background-color: rgb(255 255 255 / 0%);
+  }
+  .modal-header.mod2 {
+  background: #c6fbe3;
+  }
+  thead {
+  background: aliceblue;
+  }
+  .deep-hover-bg{
+  background:antiquewhite !important;
+  }
+
+  .modal-content {
+  border-radius: 20px;
+  }
+  button.close {
+  margin-right: 0px !important;
+  margin-top: -5px !important;
+  }
+  .modal-title {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+  div#event-modal{
+  padding-right: 0px !important;
+  }
+
+  .fc-ltr .fc-basic-view .fc-day-top .fc-day-number {
+    font-weight: 900;
+    float: none;
+    margin-left: 50%;
+  }
+
+
+  .circle {
+    display: inline-block;
+    width: 10px; 
+    height: 10px; 
+    border-radius: 50%; 
+    background-color: #ff6d42;
+    margin: 2px 0px 0px 2px !important;
+  }
+
+  span.fc-day-number {
+    margin-right: 50%;
+  }
+
+  .fc .fc-row .fc-content-skeleton table, .fc .fc-row .fc-content-skeleton td, .fc .fc-row .fc-helper-skeleton td {
+    background: 0 0;
+    border-color:  #dddddd !important;
+    background: white !important;
+  }
+
+
+  .highlighted-event {
+    background-color: yellow; /* Change to your desired highlight color */
+    border: 1px solid black; /* Optional: Add a border to the highlighted event */
+  }
+
+  i.fa.fa-file-pdf-o {
+    font-size: xxx-large;
+    color: #da2d29;
+  }
+  .pdf-doc{
+    text-align: center;
+  }
+
+
+  .Legend-colorBox {
+      width: 2.8rem;
+      height: 2.0rem;
+      display: inline-block;
+      background-color: blue;
+    }
+  ul.Legend{
+      float:right;
+  }
+
+  td.fc-event-container {
+    cursor: pointer;
+  }
+
+  th.fc-day-header.fc-widget-header {
+    color: #1b27bd;
+    font-size: 20px;
+    background: #edebeb;
+}
+
+
+
+
+.fc-not-start .fc-title:before {
+  content: ">>";
+  float: inline-start;
+  opacity: .5;
+  color: #1b27bd;
+  margin-bottom: -5px !important;
+  margin-top: -5px !important;
+  font-weight: 900 !important;
+  font-size: 20px !important;
+}
+
+.fc-not-end .fc-title:before {
+  content: ">>";
+  float: inline-end;
+  opacity: .5;
+  color: #1b27bd;
+  margin-bottom: -5px !important;
+  margin-top: -5px !important;
+  font-weight: 900 !important;
+  font-size: 20px !important;
+}
+
+
+.fc-not-start.fc-not-end:before {
+  content: ">>";
+  color: #1b27bd;
+  float: inline-start;
+  opacity: .5;
+  margin-bottom: -5px !important;
+  margin-top: -5px !important;
+  font-weight: 900 !important;
+  font-size: 20px !important;
+}
+
+.fc-unthemed td.fc-today {
+  background: #ffffff !important;
+}
+
+.csv-btn {
+  float: right; 
+  margin-top: -83%;
+}
+

@@ -1,0 +1,112 @@
+.headerFixed {
+    position:relative;
+    top: 0;
+    width: 100%;
+    z-index: 99;
+}
+.headerBars .Dashlogo{    
+    width: 125px;
+    margin: 15px;}
+.headercontent {
+    width: 100%;
+    padding: 0 15px;
+    height: 70px;
+    background-color: #fff;
+    right: 0;
+    top: 0;
+    z-index: 999;
+    box-shadow: 15px 9px 25px 0 rgba(0,0,0,0.1);
+}
+.headercontent .dropdown {
+    position: relative;
+}
+.headercontent .nav-link.nav-link-user img {
+    width: 30px;
+}
+.headercontent .navbar-nav {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: row;
+    flex-direction: row;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    float:right;
+}
+.headercontent .nav-link.nav-link-user {
+    /*color: #fff;*/
+    padding: 18px;
+    font-weight: 600;
+    padding-right: 12px;
+    padding-left:0px;   
+}
+.headercontent .nav-link.nav-link-user .user-img-radious-style {
+    border-radius: 6px;
+    box-shadow: 4px 3px 6px 0 rgba(0,0,0,0.2);
+}
+.headercontent .dropdown-menu-right {
+    right: 0;
+    left: auto;
+        position: absolute;
+      padding-bottom: 0
+}
+a.headerToggle { position:absolute;
+    background: #60686f;
+    border-radius: 0 0 14px 14px;
+    width: 40px;
+    height: 38px;
+    padding-top: 6px;
+    display: inline-block;
+    line-height: 40px;
+    text-align: center;
+    color: #fff;
+    font-size: 18px;
+    
+    right: 25px;
+    float: right;
+    z-index: 99;
+}
+/*.dropdown-menu.show {
+    display: block !important;
+}
+.dropdown-menu .dropdown-title {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #191d21 !important;
+    padding: 10px 20px;
+    line-height: 20px;
+    color: #98a6ad;
+}
+a.dropdown-item {
+    padding: 10px 20px;
+    font-weight: 500;
+    line-height: 1.2;
+        font-size: 13px;
+            border-bottom: 1px solid #c8ced3;
+}
+.dropdown-item:last-child {
+    border-bottom: 0;
+}
+.dropdown-item.has-icon i {
+    margin-top: -1px;
+    font-size: 13px;
+}
+.dropdown-item .badge {
+    position: absolute;
+    right: 10px;
+    margin-top: 2px;
+}
+.dropdown-divider {
+    border-top-color: #f9f9f9;
+        height: 0;
+    margin: 0.5rem 0;
+    overflow: hidden;
+    border-top: 1px solid #e4e7ea;
+}
+.headerBars {
+    display: none;
+}*/
+.headercontent .nav-link.nav-link-user
+

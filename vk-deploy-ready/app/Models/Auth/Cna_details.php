@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Models\Auth;
+
+
+use App\Models\Traits\Uuid;
+use Laravel\Passport\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Notifications\Notifiable;
+use App\Models\Auth\Traits\Scope\UserScope;
+use App\Models\Auth\Traits\Method\UserMethod;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Auth\Traits\SendUserPasswordReset;
+use App\Models\Auth\Traits\Attribute\UserAttribute;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Models\Auth\Traits\Relationship\UserRelationship;
+use DB;
+
+
+/**
+ * Class InternshiipUser.
+ */
+class Cna_details extends Authenticatable
+{
+    use HasRoles,
+        Notifiable,
+        SendUserPasswordReset,
+        SoftDeletes,
+        UserAttribute,
+        UserMethod,
+        UserRelationship,
+        UserScope,
+        Uuid,
+      HasApiTokens;
+
+    protected $table = 'cna_details';
+
+    protected $guarded = ['id'];
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+
+    protected $fillable = [
+        'u_name',
+        'designation',
+        'department',
+        'ministry',
+        'email',
+        'mobile',
+        'password',
+        
+    ];
+
+    /**
+     * The attributes that should be hidden for arrays.
+     *
+     * @var array
+     */
+    protected $hidden = ['password'];
+
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'active' => 'boolean',
+    ];
+
+
+
+
+}

@@ -1,0 +1,1 @@
+<a href="{{route('admin.traininggroupphoto.document', ['groupphoto'=>$groupphoto])}}" class="btn btn-primary view-draft" data-url=""  target="_blank">View Photo</a>

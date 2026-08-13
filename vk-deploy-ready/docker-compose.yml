@@ -1,0 +1,122 @@
+version: '3'
+services:
+    nginx:
+        build: 
+            context: ./.docker/nginx/
+            dockerfile: Dockerfile
+            args:
+                GROUP_ID: '${GROUP_ID}'
+        ports:
+            - '81:81'
+            - '443:443'
+            - '8080:8080'
+        volumes:
+            - ./:/var/www/vidyakosh
+            - ./.docker/nginx/conf.d:/etc/nginx/conf.d
+            - phpmyadmindata:/var/www/phpmyadmin
+        depends_on:
+            - php
+            - phpmyadmin
+    database:
+        image: mariadb:10.4
+        #image: mysql:5.6
+        volumes:
+            - ./.docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+            - databasedata:/var/lib/mysql
+            # use this line to initiate db if you have backup else comment it, only executes first time
+            - ./database_backup:/docker-entrypoint-initdb.d
+        environment:
+            MARIADB_ROOT_HOST: "%"
+            MARIADB_MYSQL_LOCALHOST_USER: true
+            # MARIADB_RANDOM_ROOT_PASSWORD: true
+            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
+            MARIADB_USER: '${DB_USERNAME}'
+            MYSQL_PASSWORD: '${DB_PASSWORD}'
+            MARIADB_DATABASE: '${DB_DATABASE}'
+            # MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: true
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping","-uroot",'-p${DB_PASSWORD}',"-h","database"]
+            # test: ["CMD", "/usr/local/bin/healthcheck.sh", "--connect", "--innodb_initialized"]
+            interval: 5s
+            retries: 5
+
+    # php/composer and other application related service
+    php:
+        build:
+            context: ./.docker/php/runtimes/8.1
+            dockerfile: Dockerfile
+            args: 
+                # this is just a random no. it can be anything, we dont want to create new files as 'root'
+                HOST_UID: '${HOST_UID}'
+                GROUP_ID: '${GROUP_ID}'
+        working_dir: /var/www/vidyakosh
+        volumes:
+            - ./:/var/www/vidyakosh
+        depends_on:
+            database:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+    worker:
+        build:
+            context: ./.docker/worker
+            dockerfile: Dockerfile
+            args:
+                GROUP_ID: '${GROUP_ID}'
+        working_dir: /var/www/vidyakosh 
+        volumes:
+            - ./:/var/www/vidyakosh
+            - ./.docker/worker/supervisord.conf:/etc/supervisor/supervisord.conf
+        depends_on:
+            database:
+                condition: service_healthy
+            redis:
+                condition: service_healthy  
+    # Using an older php container running php 7.4 only to redirect requests of the Old scorm application
+    # Old Scorm uses old version of adodb which is not compatible with modern php
+    php7:
+        build:
+            context: ./.docker/php/runtimes/7.4
+            dockerfile: Dockerfile
+            args: 
+                # this is the id from your wsl virtual environment, by default its 1000
+                HOST_UID: '${HOST_UID}'
+        working_dir: /var/www/vidyakosh
+        volumes:
+            - ./:/var/www/vidyakosh
+        depends_on:
+            database:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+    # PhpMyAdmin Service
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin:5-fpm-alpine
+        environment:
+            PMA_HOST: database
+            # PMA_HOST: host.docker.internal
+        volumes:
+            - phpmyadmindata:/var/www/html
+        depends_on:
+            - php
+    redis:
+        image: 'redis:alpine'
+        volumes:
+            - 'redisdata:/data'
+        healthcheck:
+            test: ["CMD", "redis-cli", "ping"]
+            retries: 3
+            timeout: 5s
+    mailpit:
+        image: 'axllent/mailpit:latest'
+        ports:
+            - '1025:1025'
+            - '8025:8025'
+
+volumes:
+    databasedata:
+    phpmyadmindata:
+        driver: local
+    redisdata:
+
+ 

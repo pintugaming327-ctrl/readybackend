@@ -1,0 +1,204 @@
+.maywelcome{
+				background-color: #da2d29 !important;
+				padding: 3px !important;
+				border-radius: 4px !important;
+				color: #fff !important;
+			}
+@media only screen and (max-width: 1024px) {
+.sidebar-lg-show .app-header {
+    width: calc(100% - 0px) !important;
+}
+.sidebar-lg-show button.navbar-toggler.sidebar-toggler.d-md-down-none {
+    position: relative;
+    left: 255px;
+}
+button.navbar-toggler.sidebar-toggler.d-md-down-none {
+    position: relative;
+    left: 0;
+}
+header.app-header.navbar {
+    left: 0;
+}
+.dataTables_wrapper .dataTables_filter {
+    margin-left: 10%;
+}
+.app-body .filterPanelSt .filtBg {
+    display: none;
+}
+.app-body .filterPanelSt {
+    padding: 10px 15px;
+    background: transparent;
+}
+.app-body .targetDiv .col-md-3 {
+    max-width: 33.3%;
+    flex: 33.3%;
+}
+.app-body .subcategory .subtabContent .col-md-4 {
+    max-width: 50%;
+    flex: 50%;
+}
+}
+
+@media only screen and (max-width: 991px) {
+.app-body {
+    margin-top: 35px;
+}
+body.app.header-fixed.sidebar-fixed.aside-menu-off-canvas.sidebar-lg-show.sidebar-show button.navbar-toggler.sidebar-toggler.d-lg-none.mr-auto {
+    position: relative;
+    left: 260px;	
+}
+.sidebar .sidebar-nav {
+    width: max-content;
+}
+.sidebar {width: max-content;}
+}
+@media (max-width:768px) {
+.sidebar .sidebar-nav {
+    position: relative;
+}
+body.app.header-fixed.sidebar-fixed.aside-menu-off-canvas.sidebar-lg-show.sidebar-show button.navbar-toggler.sidebar-toggler.d-lg-none.mr-auto {
+    left: 260px;
+}
+html:not([dir="rtl"]) .sidebar-md-show.sidebar-fixed .main, html:not([dir="rtl"]) .sidebar-md-show.sidebar-fixed .app-footer, html:not([dir="rtl"]) .sidebar-show.sidebar-fixed .main, html:not([dir="rtl"]) .sidebar-show.sidebar-fixed .app-footer {
+    margin-left: unset;
+}
+.sidebar .sidebar-nav, .sidebar {
+    width: 260px;
+}
+.dataTables_wrapper .dataTables_filter {
+    width: 30%;
+}
+}
+@media (max-width: 640px) {
+.app-body .targetDiv .col-md-3, .app-body .col.showSingle {
+    max-width: 50%;
+    flex: 50%;
+}
+.cardPanel1 {
+    margin-bottom: 25px;
+}
+}
+
+@media (max-width: 480px) {
+}
+
+@media only screen and (min-width: 320px) and (max-width: 539px) {
+html:not([dir="rtl"]) .sidebar-show .sidebar, html:not([dir="rtl"]) .sidebar-show .sidebar {
+    top: 70px;
+}
+body.app.header-fixed.sidebar-fixed.aside-menu-off-canvas.sidebar-lg-show.sidebar-show button.navbar-toggler.sidebar-toggler.d-lg-none.mr-auto {
+    left: 0px;
+}
+.dropdown-menu.dropdown-menu-right.pullDown.notificationdrop.show {
+    transform: translate3d(-230px, 34px, 0px) !important;
+}
+.app-body .card-header {
+    text-align: center;
+}
+.app-body .card-header .float-right {
+    float: none !important;
+}
+.app-body .card-header h3.page-title {
+    margin-bottom: 10px;
+    display: inline-block !important;
+    margin-right: 0;
+}
+.app-body table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+}
+.app-body .justify-content-center {
+    text-align: center;
+}
+.app-body button {
+    float: none;
+}
+.app-body .list-inline {
+    text-align: center;
+}
+.app-body .dataTables_wrapper .dataTables_filter {
+    width: 100%;
+    margin-left: 0 !important;
+}
+.app-body .stepwizard-step {
+    display: inline;
+}
+.app-body .stepwizard-step a.btn.btn-default {
+    transform: skew(-20deg);
+    -webkit-transform: unset;
+    -moz-transform: unset;
+    -o-transform: unset;
+    text-align: center;
+    padding-left: 0;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+.app-body .stepwizard-step a.btn.btn-default span {
+	 transform: unset;
+    -webkit-transform: unset;
+    -moz-transform: unset;
+    -o-transform: unset;	
+}
+.app-body .setup-content {
+    text-align: center;
+}
+.app-body form#crtform {
+    padding: 0;
+}
+.app-body .setup-content label.control-label.require {
+    float: left;
+}
+.app-body .targetDiv .col-md-3, .app-body .col.showSingle, .app-body .filterPanelSt .col.vMiddle, .app-body .subcategory .subtabContent .col-md-4 {
+    max-width: 100%;
+    flex: 100%;
+}
+.app-body .col.showSingle {
+    max-width: 50%;
+    flex: 50%;
+}
+.cardPanel1 {
+    padding: 15px 10px;
+    text-align: center;
+}
+.cardPanel1 i {
+    display: block;
+    margin: auto;
+    float: unset !important;
+}
+.cardPanel1 span {
+    display: block;
+}
+.app-body .filterPanelSt .col.vMiddle {
+	margin-bottom:10px
+}
+.toText:after {
+    display:none;
+}
+.app-body .ui-tabs .ui-tabs-panel {
+	padding:0
+}
+.app-body .best-course-pic-text.position-relative.border {
+    margin-bottom: 0;
+    margin-top: 20px;
+}
+.filterPanel.f-box {
+    text-align: center;
+}
+.app-body {
+    margin-top: 70px;
+}
+div.dt-buttons {
+    float: left !important;
+}
+.app-body .fadeIn {
+    margin-top: 25px;
+}
+.table-responsive a.btn {
+    font-size: 12px;
+    margin: 3px;
+}
+.app-body button.close {
+    float: right;
+}
+}
